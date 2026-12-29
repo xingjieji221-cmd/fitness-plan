@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>健身饮食训练计划</title>
+<style>
+:root{--bg:#edf2ee;--card:#ffffff;--card2:#f4f8f4;--text:#14201a;--muted:#5d6f63;--line:#dbe5dc;
+--lime:#a8e10c;--lime-text:#223300;--accent:#4c7a00;--deep:#0b3d33;--deep2:#0e4a3d;--on-deep:#eef7ee;
+--on-deep-muted:#a9c4b4;--warn:#fff4e0;--warnt:#8a5a00;--radius:22px}
+@media (prefers-color-scheme:dark){:root{--bg:#0c100d;--card:#171d18;--card2:#1d251e;--text:#f2f6f2;
+--muted:#9db3a4;--line:#2a352c;--accent:#b7e62e;--warn:#33270f;--warnt:#f0c36d}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.55;padding:14px 14px 44px;max-width:760px;margin:0 auto}
+h1{font-size:23px;margin:6px 2px 2px}
+.sub{color:var(--muted);font-size:13px;margin:0 2px 12px}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.tabs a{flex:1;text-align:center;padding:11px 0;border:1px solid var(--line);border-radius:999px;
+background:var(--card);color:var(--text);font-size:15px;font-weight:700;text-decoration:none}
+.tabs a:active{background:var(--lime);color:var(--lime-text);border-color:var(--lime)}
+section{scroll-margin-top:72px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 2px 10px}
+.sec-head h2{font-size:16px}
+.sec-head span{color:var(--muted);font-size:12px;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0}
+.card h2{font-size:18px;margin-bottom:10px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.result{background:linear-gradient(160deg,var(--deep2),var(--deep));border:none;color:var(--on-deep);padding:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+.stat .lab{font-size:13px;color:var(--on-deep-muted)}
+.stat .num{font-size:42px;font-weight:800;line-height:1.15;color:var(--lime);letter-spacing:-.5px}
+.stat .num.white{color:var(--on-deep);font-size:36px}
+.stat .num small{font-size:15px;font-weight:600;color:var(--on-deep-muted);letter-spacing:0}
+.stat .cap{font-size:14px;font-weight:700}
+.stat .cap2{font-size:12px;color:var(--on-deep-muted);font-weight:400}
+.bmi-bar{position:relative;display:flex;height:10px;border-radius:999px;overflow:visible;margin:20px 0 6px}
+.bmi-bar i{display:block;height:10px}
+.bmi-bar i:first-child{border-radius:999px 0 0 999px}
+.bmi-bar i:last-child{border-radius:0 999px 999px 0}
+.bmi-marker{position:absolute;top:-4px;width:5px;height:18px;border-radius:3px;background:#fff;
+box-shadow:0 0 0 1px rgba(0,0,0,.25);transform:translateX(-50%)}
+.bmi-labels{display:flex;font-size:11px;color:var(--on-deep-muted)}
+.bmi-labels span{text-align:left}
+.banner{margin-top:16px;background:rgba(168,225,12,.16);border:1px solid rgba(168,225,12,.35);
+border-radius:14px;padding:13px 15px;font-size:15px;font-weight:700;line-height:1.5}
+.banner small{font-weight:400;color:var(--on-deep-muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.field>label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;padding:10px 0;border:none;border-radius:11px;background:transparent;color:var(--muted);
+font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--lime);color:var(--lime-text)}
+.stepper{display:flex;align-items:center;background:var(--card2);border:1px solid var(--line);
+border-radius:14px;padding:4px}
+.stepper button{width:38px;height:42px;border:none;background:transparent;color:var(--text);
+font-size:20px;font-weight:700;cursor:pointer;font-family:inherit}
+.stepper input{flex:1;min-width:0;border:none;background:transparent;color:var(--text);
+font-size:21px;font-weight:800;text-align:center;font-family:inherit;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.stepper .unit{color:var(--muted);font-size:13px;padding-right:8px}
+.wide{grid-column:1/-1}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:none}
+.row b{white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.day{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:var(--card2)}
+.day h3{margin:0 0 6px;font-size:15px}
+.badge{display:inline-block;background:var(--lime);color:var(--lime-text);font-size:11px;font-weight:800;
+border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.badge.cheat{background:#ffb020;color:#3a2600}
+.meal{font-size:14px;padding:7px 0;border-top:1px dashed var(--line)}
+.meal b{color:var(--accent)}
+.meal .p{color:var(--muted);font-size:12px}
+.plan{margin-top:22px}
+.plan-name{font-size:17px!important;color:var(--accent)}
+.ex{border-top:1px dashed var(--line);padding:10px 0}
+.ex:first-of-type{border-top:none}
+.ex .t{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700}
+.ex .t span{color:var(--muted);font-weight:400;font-size:13px;white-space:nowrap}
+.ex .tips{font-size:13px;color:var(--muted);margin-top:5px}
+a.btn{display:inline-block;margin-top:8px;padding:9px 15px;border-radius:999px;background:var(--lime);
+color:var(--lime-text);text-decoration:none;font-size:13px;font-weight:800}
+a.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:6px 12px;font-size:12px}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.subnav a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+color:var(--text);text-decoration:none;font-size:13px;font-weight:700}
+footer{font-size:12px;color:var(--muted);margin-top:24px;padding:0 4px}
+
+/* responsive fix: prevent horizontal overflow on phones */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{padding:0}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:14px 12px 44px;box-sizing:border-box}
+img,iframe,video{max-width:100%}
+section,.card,.day,.plan,.field,.stat{min-width:0;max-width:100%}
+.stats,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs a,.subnav a,.sec-head>*,.row>*,.ex .t>*,.bmi-labels span{min-width:0;overflow-wrap:anywhere}
+input,button,select,textarea{max-width:100%;box-sizing:border-box}
+.seg button{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.stepper{min-width:0;max-width:100%}
+.stepper button{flex:0 0 34px;width:34px;min-width:0;padding:0}
+.stepper input{flex:1 1 0;width:100%;min-width:0}
+.stepper .unit{flex:0 0 auto}
+.stat .num{overflow-wrap:anywhere}
+.row b{white-space:normal;text-align:right}
+.ex .t span{white-space:normal;text-align:right}
+h1,h2,h3,p,.sub,.note,.meal,.tips,.banner,.sec-head span{overflow-wrap:anywhere;word-break:break-word}
+details.video{margin-top:8px;max-width:100%}
+details.video summary{display:inline-block;max-width:100%;padding:9px 15px;border-radius:999px;
+background:var(--lime);color:var(--lime-text);font-size:13px;font-weight:800;cursor:pointer;
+list-style:none;overflow-wrap:anywhere;box-sizing:border-box}
+details.video summary::-webkit-details-marker{display:none}
+details.video.ghost summary{background:transparent;color:var(--accent);
+border:1px solid var(--accent);padding:6px 12px;font-size:12px}
+details.video iframe{display:block;width:100%;max-width:100%;aspect-ratio:16/9;border:0;
+border-radius:12px;margin-top:10px;background:#000;box-sizing:border-box}
+.video-fallback{font-size:12px;color:var(--muted);margin-top:6px}
+.video-fallback a{color:var(--accent)}
+@media (max-width:420px){
+ .card{padding:14px}
+ .result{padding:16px}
+ .stat .num{font-size:34px}
+ .stat .num.white{font-size:29px}
+ .tabs a{font-size:14px;padding:10px 2px}
+ .stepper button{flex-basis:30px;width:30px}
+ .stepper input{font-size:19px}
+ .seg button{font-size:14px;padding:10px 2px}
+}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+border-radius:14px;padding:11px 13px;font-family:inherit;font-size:14px;color:var(--text);cursor:pointer;line-height:1.5}
+.opt .tag{display:inline-block;font-size:11px;font-weight:800;color:var(--muted);margin-right:6px}
+.opt .p{color:var(--muted);font-size:12px}
+.opt.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset;background:rgba(168,225,12,.10)}
+.opt.on .tag{color:var(--accent)}
+.optwrap{display:grid;gap:6px}
+.watch{justify-self:start;background:transparent;border:1px solid var(--lime);color:var(--accent);
+border-radius:999px;padding:5px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.vbox{display:none}
+.vbox.open{display:block}
+.vbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.sum{margin-top:10px;background:rgba(168,225,12,.12);border:1px solid rgba(168,225,12,.4);
+border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>健身饮食训练计划</h1>
+<p class="sub">输入身体数据，自动算 BMI、体脂率、基础代谢与每日摄入；饮食综合 CBum / Jeff Nippard / 谭成义，训练直接套用谭成义（谭师）二分化·三分化·四分化体系。数据只存在你自己的手机浏览器里。</p>
+<nav class="tabs">
+<a href="#body">身体数据</a>
+<a href="#food">饮食计划</a>
+<a href="#train">训练计划</a>
+</nav>
+
+<section id="body">
+<div class="sec-head"><h2>身体数据 · 实时测算</h2><span>已自动保存，下次打开接着用</span></div>
+<div class="card result">
+<div class="stats">
+<div class="stat"><div class="lab">BMI</div><div class="num" id="v-bmi">21.6</div>
+<div class="cap" id="v-bmi-cat">正常（中国标准）</div></div>
+<div class="stat"><div class="lab">体脂率（估算）</div><div class="num" id="v-bf">17.8%</div>
+<div class="cap" id="v-bf-cat">健身型</div></div>
+<div class="stat"><div class="lab">基础代谢 BMR</div><div class="num white" id="v-bmr">1655 <small>千卡/天</small></div>
+<div class="cap cap2">躺着不动也要消耗的热量</div></div>
+<div class="stat"><div class="lab">每日总消耗 TDEE</div><div class="num white" id="v-tdee">2855 <small>千卡/天</small></div>
+<div class="cap cap2" id="v-tdee-cap">含每周 5 次训练的活动量</div></div>
+</div>
+<div class="bmi-bar">
+<i style="flex:4.5;background:#7cc7e8"></i><i style="flex:5.5;background:#a8e10c"></i><i style="flex:4;background:#ffb020"></i><i style="flex:7;background:#ff5a4e"></i>
+<div class="bmi-marker" id="bmi-marker" style="left:36.2%"></div>
+</div>
+<div class="bmi-labels"><span style="flex:4.5">偏瘦 &lt;18.5</span><span style="flex:5.5">正常 18.5–24</span><span style="flex:4">超重 24–28</span><span style="flex:7">肥胖 ≥28</span></div>
+<div class="banner" id="v-banner">体型重塑热量目标：约 2655 千卡/天 <small>（TDEE − 200，小缺口，谭师主张）</small></div>
+</div>
+
+<div class="card"><div class="sec-head" style="margin-top:0"><h2>你的数据</h2><span>输入即算</span></div>
+<div class="grid">
+<div class="field"><label>性别</label><div class="seg">
+<button type="button" data-sex="m" class="on">男</button><button type="button" data-sex="f">女</button>
+</div></div>
+<div class="field"><label for="age">年龄</label><div class="stepper"><button type="button" data-target="age" data-step="-1" aria-label="减少">−</button><input id="age" type="number" inputmode="decimal" value="35"><span class="unit">岁</span><button type="button" data-target="age" data-step="1" aria-label="增加">+</button></div></div>
+<div class="field"><label for="height">身高</label><div class="stepper"><button type="button" data-target="height" data-step="-1" aria-label="减少">−</button><input id="height" type="number" inputmode="decimal" value="180"><span class="unit">cm</span><button type="button" data-target="height" data-step="1" aria-label="增加">+</button></div></div>
+<div class="field"><label for="weight">体重</label><div class="stepper"><button type="button" data-target="weight" data-step="-0.5" aria-label="减少">−</button><input id="weight" type="number" inputmode="decimal" value="70"><span class="unit">kg</span><button type="button" data-target="weight" data-step="0.5" aria-label="增加">+</button></div></div>
+<div class="field wide"><label>目标</label><div class="seg">
+<button type="button" data-goal="gain">增肌</button><button type="button" data-goal="lose">减脂</button><button type="button" data-goal="reshape" class="on">体型重塑</button>
+</div></div>
+<div class="field"><label for="freq">每周训练次数</label><div class="stepper"><button type="button" data-target="freq" data-step="-1" aria-label="减少">−</button><input id="freq" type="number" inputmode="decimal" value="5"><span class="unit">次</span><button type="button" data-target="freq" data-step="1" aria-label="增加">+</button></div></div>
+</div>
+<p class="note">改完自动保存、自动重算，不用点提交。BMI 按中国标准分级；体脂率为 Deurenberg 公式估算，肌肉量大的人会高估，只看趋势；基础代谢用 Mifflin-St Jeor 公式；TDEE = 基础代谢 × 活动系数（按每周训练次数）。</p>
+</div>
+</section>
+
+<section id="food">
+<div class="sec-head"><h2>饮食计划</h2><span>按上面的身体数据计算</span></div>
+<div class="card"><h2>每日摄入目标 · 训练日</h2><div id="macros-train"><div class="row"><span>目标热量（体型重塑）</span><b>2655 千卡/天</b></div><div class="row"><span>蛋白质 2.0–2.2 g/kg</span><b>约 147 g/天</b></div><div class="row"><span>碳水 3–4 g/kg（训练日）</span><b>约 274 g/天</b></div><div class="row"><span>脂肪 0.6–0.8 g/kg</span><b>约 49 g/天</b></div><div class="row"><span>蔬菜 / 纤维 / 水</span><b>400–500g / 25–38g / 2–3 升</b></div></div></div>
+<div class="card"><h2>每日摄入目标 · 休息日</h2><div id="macros-rest"><div class="row"><span>目标热量（体型重塑）</span><b>2655 千卡/天</b></div><div class="row"><span>蛋白质 2.0–2.2 g/kg</span><b>约 147 g/天</b></div><div class="row"><span>碳水 3–4 g/kg（休息日）</span><b>约 216 g/天</b></div><div class="row"><span>脂肪 0.6–0.8 g/kg</span><b>约 49 g/天</b></div><div class="row"><span>蔬菜 / 纤维 / 水</span><b>400–500g / 25–38g / 2–3 升</b></div></div>
+<p class="note">蛋白：增肌 1.6–2.2、减脂 1.8–2.7、重塑 2.0–2.2 g/kg；碳水：减脂 2.5–3.5、重塑 3–4、增肌 4–6 g/kg（训练日取高、休息日取低）；脂肪：男 0.6–0.8、女 0.8–1.0 g/kg，别压太低，激素需要。热量：增肌 TDEE+300、减脂 −400、重塑 −200 千卡。蔬菜每天 400–500g，纤维 25–38g，水 2–3 升。</p>
+</div>
+<div class="card"><h2>一周食谱</h2>
+<p class="note">每天早/午/晚各 3 种餐单点选，同一餐三选项蛋白/碳水/脂肪/热量等量（克数按你的体重和目标自动换算，脂肪差额用烹饪油补齐），任意组合全天不超目标。早餐选项1隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 训练日 50g/休息日 35g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个。训练日练后加餐 1 根香蕉。剩余量午餐占 55%、晚餐占 45%。周六午餐放纵餐三选一。选择会自动保存。</p>
+<div id="week">
+<div class="day"><h3>周一<span class="badge">训练日</span></h3><div class="meal"><b>早餐</b> 隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 50g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个 <span class="p">（蛋白约 42g · 约 570 千卡）</span></div><div class="meal"><b>午餐</b> 香煎鸡胸 + 米饭 + 西兰花<br>鸡胸肉 约 155g · 米饭 约 390g · 西兰花 250g <span class="p">（蛋白约 57g · 约 1089 千卡）</span></div><div class="meal"><b>练后加餐</b> 香蕉 1 根 <span class="p">（约 105 千卡）</span></div><div class="meal"><b>晚餐</b> 香煎带鱼段 + 红薯 + 菠菜<br>带鱼 约 220g · 红薯 约 445g · 菠菜 200g <span class="p">（蛋白约 47g · 约 891 千卡 · Omega-3）</span></div></div>
+<div class="day"><h3>周二<span class="badge">训练日</span></h3><div class="meal"><b>早餐</b> 隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 50g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个 <span class="p">（蛋白约 42g · 约 570 千卡）</span></div><div class="meal"><b>午餐</b> 黑椒牛肉 + 米饭 + 彩椒<br>牛肉 约 185g · 米饭 约 390g · 彩椒 200g <span class="p">（蛋白约 57g · 约 1089 千卡）</span></div><div class="meal"><b>练后加餐</b> 香蕉 1 根 <span class="p">（约 105 千卡）</span></div><div class="meal"><b>晚餐</b> 虾仁炒蛋 + 玉米 + 生菜<br>虾仁+鸡蛋 约 200g · 玉米 约 470g · 生菜 200g <span class="p">（蛋白约 47g · 约 891 千卡）</span></div></div>
+<div class="day"><h3>周三<span class="badge">休息日</span></h3><div class="meal"><b>早餐</b> 隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 35g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个 <span class="p">（蛋白约 40g · 约 505 千卡）</span></div><div class="meal"><b>午餐</b> 卤去皮鸡腿 + 糙米饭 + 油麦菜<br>去皮鸡腿肉 约 190g · 糙米饭 约 355g · 油麦菜 250g <span class="p">（蛋白约 59g · 约 1182 千卡）</span></div><div class="meal"><b>晚餐</b> 番茄鲭鱼罐头豆腐 + 土豆 + 娃娃菜<br>鲭鱼罐头+豆腐 约 255g · 土豆 约 445g · 娃娃菜 200g <span class="p">（蛋白约 48g · 约 967 千卡 · Omega-3）</span></div></div>
+<div class="day"><h3>周四<span class="badge">训练日</span></h3><div class="meal"><b>早餐</b> 隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 50g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个 <span class="p">（蛋白约 42g · 约 570 千卡）</span></div><div class="meal"><b>午餐</b> 番茄牛肉 + 米饭 + 西兰花<br>牛肉 约 185g · 米饭 约 390g · 西兰花 250g <span class="p">（蛋白约 57g · 约 1089 千卡）</span></div><div class="meal"><b>练后加餐</b> 香蕉 1 根 <span class="p">（约 105 千卡）</span></div><div class="meal"><b>晚餐</b> 烤鸡胸 + 红薯 + 芦笋<br>鸡胸肉 约 130g · 红薯 约 445g · 芦笋 200g <span class="p">（蛋白约 47g · 约 891 千卡）</span></div></div>
+<div class="day"><h3>周五<span class="badge">训练日</span></h3><div class="meal"><b>早餐</b> 隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 50g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个 <span class="p">（蛋白约 42g · 约 570 千卡）</span></div><div class="meal"><b>午餐</b> 蒜香虾仁 + 米饭 + 荷兰豆<br>虾仁 约 200g · 米饭 约 390g · 荷兰豆 200g <span class="p">（蛋白约 57g · 约 1089 千卡）</span></div><div class="meal"><b>练后加餐</b> 香蕉 1 根 <span class="p">（约 105 千卡）</span></div><div class="meal"><b>晚餐</b> 青椒猪里脊 + 土豆 + 菠菜<br>猪里脊 约 155g · 土豆 约 525g · 菠菜 200g <span class="p">（蛋白约 47g · 约 891 千卡）</span></div></div>
+<div class="day"><h3>周六<span class="badge">训练日</span><span class="badge cheat">放纵餐</span></h3><div class="meal"><b>早餐</b> 隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 50g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个 <span class="p">（蛋白约 42g · 约 570 千卡）</span></div><div class="meal"><b>午餐</b> 放纵餐：火锅 / 烤肉 / 汉堡任选（高碳日，吃饱不吃撑，优先蛋白质）</div><div class="meal"><b>练后加餐</b> 香蕉 1 根 <span class="p">（约 105 千卡）</span></div><div class="meal"><b>晚餐</b> 清蒸鱼 + 时蔬 + 红薯<br>清蒸鱼 约 200g · 红薯 约 445g · 时蔬 250g <span class="p">（蛋白约 47g · 约 891 千卡）</span></div></div>
+<div class="day"><h3>周日<span class="badge">休息日</span></h3><div class="meal"><b>早餐</b> 隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 35g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个 <span class="p">（蛋白约 40g · 约 505 千卡）</span></div><div class="meal"><b>午餐</b> 鸡胸沙拉 + 玉米<br>鸡胸肉 约 160g · 玉米 约 485g · 沙拉蔬菜 250g <span class="p">（蛋白约 59g · 约 1182 千卡）</span></div><div class="meal"><b>晚餐</b> 鲭鱼罐头 + 红薯 + 西兰花（可与带鱼轮换）<br>鲭鱼罐头 约 205g · 红薯 约 380g · 西兰花 200g <span class="p">（蛋白约 48g · 约 967 千卡 · Omega-3）</span></div></div>
+</div>
+</div>
+<div class="card"><h2>Omega-3 每周摄入</h2>
+<p style="font-size:14px">周一晚餐香煎带鱼段、周三晚餐番茄鲭鱼罐头豆腐、周日晚餐鲭鱼罐头（可与带鱼轮换），加上每天早餐亚麻籽粉的 ALA。按保守值估算（带鱼约 0.5g/100g、鲭鱼罐头约 1.5g/100g EPA+DHA），本周平均每天约 0.7g，略低于每天 1g 的常用下限：想补足可再加一餐鲭鱼罐头，或每天 1 粒鱼油（看标签 EPA+DHA 含量）。鲭鱼罐头选水浸低钠、沥干汤汁；带鱼注意鱼刺。</p>
+</div>
+</section>
+
+<section id="train">
+<div class="sec-head"><h2>训练计划</h2><span>谭成义（谭师）体系</span></div>
+<div class="card"><h2>训练体系：谭成义（谭师）</h2>
+<p class="note">二分化用他的《上下肢功能训练》，三分化用凯圣王×谭成义推拉腿，四分化用他的《新手四分化（精简版）》。原则：主项留余量、小项拼力竭；先动作质量再上重量；力量数据在涨，肌肉就在长。点「看谭师这一集 / 看演示」在本页内直接播放跟练（整集需拖进度条找动作）。</p>
+<nav class="subnav">
+<a href="#plan-p2">新手二分化</a><a href="#plan-p3">中手三分化</a><a href="#plan-p4">老手四分化</a>
+</nav>
+<div class="plan" id="plan-p2"><h3 class="plan-name">新手二分化（上下肢）</h3><p class="note">每周 4 练：上肢 / 下肢 / 休 / 上肢 / 下肢，周末休息。热身：5 分钟快走或单车 + 目标肌群轻重量 1–2 组。</p><div class="day"><h3>上肢日</h3><details class="video"><summary>▶ 看谭师这一集：谭成义《上肢功能训练》</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CAaR6rECN&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：谭成义《上肢功能训练》" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CAaR6rECN">在B站打开</a></div></details><p class="note">整集含单臂推举段落可跳过，动作表已换成上斜哑铃卧推。</p><div class="ex"><div class="t"><div>绳索三方向旋转</div><span>2 轮 × 每方向 10 次/侧</span></div><div class="tips">起始：双脚与肩同宽、核心收紧握绳；发力：躯干带动手臂旋转；错误：只甩手臂、腰部代偿；呼吸：转出呼气、回正吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CAaR6rECN&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CAaR6rECN">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>胸托划船</div><span>3 × 10–15</span></div><div class="tips">起始：胸贴靠垫、肩胛下沉；发力：肘向后拉、夹紧肩胛；错误：耸肩、借力摆动；呼吸：拉时呼气、放时吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CAaR6rECN&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CAaR6rECN">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>交替哑铃卧推</div><span>3 × 6–10/侧</span></div><div class="tips">起始：肩胛收紧贴凳、一侧哑铃举稳；发力：单侧推起、躯干不旋转；错误：屁股离凳、手腕弯折；呼吸：推起呼气、下落吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CAaR6rECN&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CAaR6rECN">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>高位支撑交替划船</div><span>3 × 6–8/侧</span></div><div class="tips">起始：平板支撑位、双脚分开；发力：单手划船、髋部保持水平；错误：身体左右晃、塌腰；呼吸：划时呼气、放时吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CAaR6rECN&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CAaR6rECN">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>上斜哑铃卧推</div><span>3 × 10–12</span></div><div class="tips">起始：凳面 30°、肩胛收紧；发力：哑铃沿上胸方向推起；错误：凳角太高变肩推、肘外展 90°；呼吸：推起呼气、下落吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CSoKBaEgK&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CSoKBaEgK">在B站打开</a></div></details></div></div><div class="day"><h3>下肢日</h3><details class="video"><summary>▶ 看谭师这一集：谭成义《下肢功能训练》</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1tRhs6hE8j&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：谭成义《下肢功能训练》" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1tRhs6hE8j">在B站打开</a></div></details><div class="ex"><div class="t"><div>单腿臀推跳</div><span>3 × 12/侧</span></div><div class="tips">起始：上背靠凳、单脚踩地；发力：臀部发力顶髋起跳；错误：腰部反弓、膝盖内扣；呼吸：起跳呼气、落地吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1tRhs6hE8j&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1tRhs6hE8j">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>弓步蹲单臂推举</div><span>3 × 12/侧</span></div><div class="tips">起始：弓步站稳、哑铃在肩侧；发力：站起同时推举；错误：躯干前倾、膝盖内扣；呼吸：站起呼气、下蹲吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1tRhs6hE8j&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1tRhs6hE8j">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>罗马尼亚硬拉（与弓步超级组）</div><span>3 轮</span></div><div class="tips">起始：髋部后推、杠铃贴腿；发力：臀腿后侧拉伸后顶髋站起；错误：弯腰、杠铃离腿；呼吸：下放吸气、站起呼气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1hauq6EEfW&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1hauq6EEfW">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>负重交替弓步（与硬拉超级组）</div><span>3 轮</span></div><div class="tips">起始：躯干直立、核心收紧；发力：前脚掌蹬地站起换腿；错误：步幅太小、膝盖内扣；呼吸：站起呼气、下蹲吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1tRhs6hE8j&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1tRhs6hE8j">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>仰卧单臂推举旋转</div><span>3 × 10–12/侧</span></div><div class="tips">起始：仰卧、哑铃举于肩上方；发力：推举同时躯干旋转；错误：手臂晃动、速度太快；呼吸：旋转呼气、回正吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1tRhs6hE8j&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1tRhs6hE8j">在B站打开</a></div></details></div></div></div>
+<div class="plan" id="plan-p3"><h3 class="plan-name">中手三分化（推 / 拉 / 腿）</h3><p class="note">每周 3–6 练：推 / 拉 / 腿循环，练 3 天隔天练，练 6 天休 1 天。热身：5 分钟有氧 + 主项递增组。</p><div class="day"><h3>推日（胸为主）</h3><details class="video"><summary>▶ 看谭师这一集：谭成义《私教系列·胸部训练》</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：谭成义《私教系列·胸部训练》" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details><div class="ex"><div class="t"><div>杠铃卧推</div><span>4 × 8–12</span></div><div class="tips">起始：肩胛收紧、双脚踩实；发力：杠铃下至胸中部再推起；错误：屁股离凳、肘外展 90°；呼吸：下落吸气、推起呼气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>上斜哑铃卧推</div><span>4 × 12</span></div><div class="tips">起始：凳面 30°；发力：哑铃向内上方推；错误：凳角太高、哑铃相撞；呼吸：推起呼气、下落吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CSoKBaEgK&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CSoKBaEgK">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>双杠臂屈伸</div><span>4 组力竭</span></div><div class="tips">起始：身体微前倾、肩下沉；发力：胸部发力撑起；错误：耸肩、下放太深伤肩；呼吸：撑起呼气、下放吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CSoKBaEgK&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CSoKBaEgK">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>仰卧臂屈伸</div><span>4 × 12</span></div><div class="tips">起始：大臂垂直地面；发力：只动小臂、三头收缩；错误：大臂前后晃、借力；呼吸：伸直呼气、弯曲吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1CSoKBaEgK&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1CSoKBaEgK">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>绳索夹胸</div><span>3 × 12–15</span></div><div class="tips">起始：身体微前倾、手肘微弯固定；发力：双手向中间抱拢挤压胸；错误：变成推举、耸肩；呼吸：夹拢呼气、打开吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details></div></div><div class="day"><h3>拉日（背为主）</h3><details class="video"><summary>▶ 看谭师这一集：凯圣王×谭成义《三分化④·背后束二头》</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1v5opBhEDc&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：凯圣王×谭成义《三分化④·背后束二头》" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1v5opBhEDc">在B站打开</a></div></details><div class="ex"><div class="t"><div>单手钢线下拉</div><span>4 × 12/侧</span></div><div class="tips">起始：坐稳、肩胛下沉；发力：肘向下拉向肋骨；错误：身体后仰借力、耸肩；呼吸：下拉呼气、还原吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1v5opBhEDc&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1v5opBhEDc">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>高位下拉（对握）</div><span>4 × 10</span></div><div class="tips">起始：握距适中、挺胸；发力：肘向下、把手拉到上胸；错误：拉到颈后、身体大幅后仰；呼吸：下拉呼气、还原吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV14QKF6FEkP&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV14QKF6FEkP">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>单手绳索划船</div><span>4 × 12/侧</span></div><div class="tips">起始：躯干稳定不旋转；发力：肘向后拉、夹肩胛；错误：转体借力、耸肩；呼吸：拉时呼气、放时吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1v5opBhEDc&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1v5opBhEDc">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>坐姿开肘划船</div><span>4 × 15</span></div><div class="tips">起始：挺胸、肘与肩同高；发力：肘向两侧打开拉；错误：含胸、重量过大；呼吸：拉时呼气、放时吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1v5opBhEDc&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1v5opBhEDc">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>钢线弯举</div><span>3 × 10–12</span></div><div class="tips">起始：大臂贴身体；发力：二头收缩弯举；错误：身体晃动借力；呼吸：弯举呼气、下放吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1v5opBhEDc&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1v5opBhEDc">在B站打开</a></div></details></div></div><div class="day"><h3>腿日</h3><details class="video"><summary>▶ 看谭师这一集：凯圣王×谭成义《三分化⑤·腿部》</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV17aovBqEdg&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：凯圣王×谭成义《三分化⑤·腿部》" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV17aovBqEdg">在B站打开</a></div></details><div class="ex"><div class="t"><div>单腿哑铃硬拉</div><span>4 × 12/侧</span></div><div class="tips">起始：支撑腿微弯、髋后推；发力：臀部发力站起；错误：弯腰、骨盆旋转；呼吸：下放吸气、站起呼气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV17aovBqEdg&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV17aovBqEdg">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>保加利亚分腿蹲</div><span>4 × 12/侧</span></div><div class="tips">起始：后脚搭凳、躯干微前倾；发力：前脚全掌蹬地；错误：膝盖内扣、步幅太小；呼吸：站起呼气、下蹲吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1RjTT6FEKo&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1RjTT6FEKo">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>高脚杯深蹲</div><span>3 × 15</span></div><div class="tips">起始：哑铃抱于胸前、脚尖微外；发力：髋膝同时弯曲下蹲；错误：脚跟离地、膝内扣；呼吸：下蹲吸气、站起呼气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV17aovBqEdg&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV17aovBqEdg">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>罗马尼亚硬拉</div><span>4 × 12</span></div><div class="tips">起始：髋后推、杠贴腿；发力：顶髋站起夹臀；错误：弯腰、下放过低；呼吸：下放吸气、站起呼气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1hauq6EEfW&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1hauq6EEfW">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>山羊挺身</div><span>3 × 8</span></div><div class="tips">起始：髋部卡在垫边、背挺直；发力：臀腿后侧发力抬起；错误：腰部过度反弓；呼吸：抬起呼气、下放吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV17aovBqEdg&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV17aovBqEdg">在B站打开</a></div></details></div></div></div>
+<div class="plan" id="plan-p4"><h3 class="plan-name">老手四分化（胸 / 背 / 下肢 / 肩+手臂）</h3><p class="note">每周 4 练 + 1 天主动恢复（散步、拉伸、轻有氧）。热身：5 分钟有氧 + 主项递增组。</p><div class="day"><h3>胸日</h3><details class="video"><summary>▶ 看谭师这一集：谭成义《新手四分化·胸》（精简剪辑版）</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV19BjR6XErJ&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：谭成义《新手四分化·胸》（精简剪辑版）" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV19BjR6XErJ">在B站打开</a></div></details><p class="note">粉丝精简剪辑版，内容为谭师原视频；含实力推段落可跳过，动作表已换成器械推胸。</p><div class="ex"><div class="t"><div>绳索夹胸</div><span>3 × 10–12</span></div><div class="tips">起始：手肘微弯固定；发力：抱拢挤压胸部预热；错误：耸肩、变成推举；呼吸：夹拢呼气、打开吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>杠铃卧推</div><span>5 × 8–10</span></div><div class="tips">起始：肩胛收紧、脚踩实；发力：下至胸中部推起；错误：弹胸、屁股离凳；呼吸：下落吸气、推起呼气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>器械上斜卧推</div><span>3 × 10–12</span></div><div class="tips">起始：座椅调至把手对上胸；发力：推至手臂微弯；错误：耸肩、锁死肘关节；呼吸：推起呼气、还原吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>器械推胸</div><span>3 × 10–12</span></div><div class="tips">起始：背贴靠垫、挺胸；发力：胸部发力前推；错误：含胸、借力晃动；呼吸：推起呼气、还原吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>颈后绳索臂屈伸</div><span>3–4 × 10–12</span></div><div class="tips">起始：大臂贴耳侧固定；发力：小臂伸直三头收缩；错误：大臂晃动、塌腰；呼吸：伸直呼气、弯曲吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details></div></div><div class="day"><h3>背日</h3><details class="video"><summary>▶ 看谭师这一集：谭成义《新手四分化·背》（精简剪辑版）</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1aV7W6YEhA&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：谭成义《新手四分化·背》（精简剪辑版）" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1aV7W6YEhA">在B站打开</a></div></details><p class="note">粉丝精简剪辑版，内容为谭师原视频。</p><div class="ex"><div class="t"><div>直臂下压</div><span>4 × 12–15</span></div><div class="tips">起始：身体微前倾、手臂微弯；发力：背阔肌下压把手至大腿；错误：弯肘变成三头下压；呼吸：下压呼气、还原吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1HR7o6CE8q&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1HR7o6CE8q">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>单手支撑划船</div><span>4 × 12/侧</span></div><div class="tips">起始：一手撑凳、背平直；发力：肘向后拉向髋部；错误：转体借力、耸肩；呼吸：拉时呼气、放时吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1HR7o6CE8q&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1HR7o6CE8q">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>引体向上</div><span>4 × 10–12</span></div><div class="tips">起始：肩胛下沉、全握杠；发力：胸向杠靠拢；错误：踢腿借力、半程；呼吸：拉起呼气、下放吸气。做不到用弹力带或器械辅助。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1HR7o6CE8q&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1HR7o6CE8q">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>窄握坐姿划船</div><span>4 × 12–15</span></div><div class="tips">起始：挺胸、肩下沉；发力：肘向后夹肩胛；错误：含胸弓背、身体大幅前后晃；呼吸：拉时呼气、放时吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1HR7o6CE8q&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1HR7o6CE8q">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>高位下拉（对握）</div><span>4 × 12–15</span></div><div class="tips">起始：挺胸握稳；发力：肘向下把手拉到上胸；错误：后仰借力；呼吸：下拉呼气、还原吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV14QKF6FEkP&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV14QKF6FEkP">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>哑铃弯举</div><span>4 × 10–12</span></div><div class="tips">起始：大臂贴身体；发力：二头收缩、顶峰停顿；错误：身体晃动；呼吸：弯举呼气、下放吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1GzEg6wEVb&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1GzEg6wEVb">在B站打开</a></div></details></div></div><div class="day"><h3>下肢日</h3><details class="video"><summary>▶ 看谭师这一集：谭成义《私教系列·腿部训练》</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1RjTT6FEKo&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：谭成义《私教系列·腿部训练》" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1RjTT6FEKo">在B站打开</a></div></details><p class="note">四分化下肢集未定位到原视频，暂用私教系列腿部训练替代。</p><div class="ex"><div class="t"><div>髋内收</div><span>4 × 15–20</span></div><div class="tips">起始：坐稳、背贴靠垫；发力：大腿内侧发力夹拢；错误：借力晃动、幅度过大拉伤；呼吸：夹拢呼气、打开吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1RjTT6FEKo&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1RjTT6FEKo">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>单腿哑铃硬拉</div><span>3 × 12/侧</span></div><div class="tips">起始：髋后推、背平直；发力：臀部发力站起；错误：弯腰、骨盆旋转；呼吸：下放吸气、站起呼气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV17aovBqEdg&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV17aovBqEdg">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>后撤弓步蹲</div><span>3 × 10–12/侧</span></div><div class="tips">起始：躯干直立；发力：前脚蹬地站起；错误：膝内扣、步幅太小；呼吸：站起呼气、下蹲吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1RjTT6FEKo&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1RjTT6FEKo">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>旋转弓步蹲</div><span>3 × 10/侧</span></div><div class="tips">起始：弓步站稳；发力：下蹲同时躯干旋转；错误：膝盖内扣、速度太快；呼吸：旋转呼气、回正吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1RjTT6FEKo&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1RjTT6FEKo">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>站姿提踵</div><span>3–4 × 15–20</span></div><div class="tips">起始：前脚掌踩台阶、脚跟下沉拉伸；发力：小腿收缩顶到最高停顿；错误：弹震借力、幅度太小；呼吸：抬起呼气、下放吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1RjTT6FEKo&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1RjTT6FEKo">在B站打开</a></div></details></div></div><div class="day"><h3>肩+手臂日</h3><details class="video"><summary>▶ 看谭师这一集：谭成义《四分化最后一期·肩和手臂》</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV192Nwz4E9n&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看谭师这一集：谭成义《四分化最后一期·肩和手臂》" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV192Nwz4E9n">在B站打开</a></div></details><div class="ex"><div class="t"><div>坐姿反飞鸟</div><span>4 × 12–15</span></div><div class="tips">起始：胸贴靠垫、手肘微弯；发力：肩后束带动打开；错误：耸肩、借力甩；呼吸：打开呼气、合拢吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1csj36CEf9&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1csj36CEf9">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>杠铃肩推（实力推）</div><span>5 × 8–10</span></div><div class="tips">起始：核心收紧、臀夹紧；发力：杠铃贴脸推至头顶；错误：腰部反弓、腿部借力；呼吸：推起呼气、下落吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1csj36CEf9&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1csj36CEf9">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>仰卧面拉</div><span>4 × 10–15</span></div><div class="tips">起始：仰卧拉绳至面部两侧；发力：肩后束与上背收缩；错误：重量过大耸肩；呼吸：拉时呼气、放时吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1csj36CEf9&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1csj36CEf9">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>对握前平举</div><span>4 × 10–12</span></div><div class="tips">起始：哑铃对握于体前；发力：肩前束抬至与肩同高；错误：身体晃动、抬太高；呼吸：抬起呼气、下放吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1csj36CEf9&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1csj36CEf9">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>颈后绳索臂屈伸</div><span>4 × 10–12</span></div><div class="tips">起始：大臂固定贴耳；发力：三头收缩伸直；错误：大臂晃动；呼吸：伸直呼气、弯曲吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1ZxEk6cEv1&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZxEk6cEv1">在B站打开</a></div></details></div><div class="ex"><div class="t"><div>俯身哑铃弯举</div><span>4 × 10–12</span></div><div class="tips">起始：俯身、手臂自然下垂；发力：二头收缩弯举；错误：借力摆动；呼吸：弯举呼气、下放吸气。</div><details class="video ghost"><summary>▶ 看演示</summary><iframe referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1GzEg6wEVb&p=1&poster=1&autoplay=0&danmaku=false" allowfullscreen loading="lazy" title="看演示" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><div class="video-fallback">播放不了？<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1GzEg6wEVb">在B站打开</a></div></details></div></div></div>
+</div>
+</section>
+
+<footer>免责声明：本页为一般健身与营养信息整理，不构成医疗建议，不能替代医生或注册营养师的专业意见。体脂率、热量等均为公式估算，个体差异大；有基础疾病、伤病或孕期等情况，训练和饮食调整前请先咨询医生。训练视频版权归谭成义及原作者所有，本页仅提供 B站链接。</footer>
+
+</main>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var DEF={sex:"m",age:35,height:180,weight:70,goal:"reshape",freq:5};
+var P=Object.assign({},DEF);
+try{var saved=JSON.parse(localStorage.getItem("fitness-plan-profile")||"null");
+if(saved)P=Object.assign({},DEF,saved);}catch(e){}
+var SEL={};
+try{SEL=JSON.parse(localStorage.getItem("fitness-meal-choices")||"{}")||{};}catch(e){SEL={};}
+function selIdx(day,meal){var v=SEL[day]&&SEL[day][meal];return (v===1||v===2)?v:0;}
+var MENU=[{"d": "周一", "lunch": [{"name": "香煎鸡胸 + 米饭 + 西兰花", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "米饭", "cd": 28, "v": "西兰花 250g"}, {"name": "黑椒牛肉 + 面条 + 彩椒", "p": "牛肉", "pd": 26, "fd": 10, "c": "面条", "cd": 25, "v": "彩椒 200g"}, {"name": "蒜香虾仁 + 土豆 + 荷兰豆", "p": "虾仁", "pd": 24, "fd": 1, "c": "土豆", "cd": 17, "v": "荷兰豆 200g"}], "dinner": [{"name": "香煎带鱼段 + 红薯 + 菠菜", "p": "带鱼", "pd": 18, "fd": 5, "c": "红薯", "cd": 20, "v": "菠菜 200g", "omega": 1}, {"name": "烤鸡胸 + 杂粮饭 + 西兰花", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "杂粮饭", "cd": 26, "v": "西兰花 200g"}, {"name": "豆腐鸡蛋 + 玉米 + 娃娃菜", "p": "豆腐+鸡蛋", "pd": 14, "fd": 8, "c": "玉米", "cd": 19, "v": "娃娃菜 200g"}]}, {"d": "周二", "lunch": [{"name": "黑椒牛肉 + 米饭 + 彩椒", "p": "牛肉", "pd": 26, "fd": 10, "c": "米饭", "cd": 28, "v": "彩椒 200g"}, {"name": "香煎鸡胸 + 糙米饭 + 西兰花", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "糙米饭", "cd": 26, "v": "西兰花 250g"}, {"name": "虾仁豆腐 + 面条 + 生菜", "p": "虾仁+豆腐", "pd": 16, "fd": 3, "c": "面条", "cd": 25, "v": "生菜 200g"}], "dinner": [{"name": "虾仁炒蛋 + 玉米 + 生菜", "p": "虾仁+鸡蛋", "pd": 20, "fd": 6, "c": "玉米", "cd": 19, "v": "生菜 200g"}, {"name": "青椒猪里脊 + 红薯 + 菠菜", "p": "猪里脊", "pd": 26, "fd": 6, "c": "红薯", "cd": 20, "v": "菠菜 200g"}, {"name": "清蒸鱼 + 土豆 + 芦笋", "p": "清蒸鱼", "pd": 20, "fd": 5, "c": "土豆", "cd": 17, "v": "芦笋 200g"}]}, {"d": "周三", "lunch": [{"name": "卤去皮鸡腿 + 糙米饭 + 油麦菜", "p": "去皮鸡腿肉", "pd": 26, "fd": 8, "c": "糙米饭", "cd": 26, "v": "油麦菜 250g"}, {"name": "番茄牛肉 + 米饭 + 西兰花", "p": "牛肉", "pd": 26, "fd": 10, "c": "米饭", "cd": 28, "v": "西兰花 250g"}, {"name": "蒜香虾仁 + 红薯 + 荷兰豆", "p": "虾仁", "pd": 24, "fd": 1, "c": "红薯", "cd": 20, "v": "荷兰豆 200g"}], "dinner": [{"name": "番茄鲭鱼罐头豆腐 + 土豆 + 娃娃菜", "p": "鲭鱼罐头+豆腐", "pd": 16, "fd": 9, "c": "土豆", "cd": 17, "v": "娃娃菜 200g", "omega": 1}, {"name": "烤鸡胸 + 玉米 + 菠菜", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "玉米", "cd": 19, "v": "菠菜 200g"}, {"name": "豆腐鸡蛋 + 杂粮饭 + 油麦菜", "p": "豆腐+鸡蛋", "pd": 14, "fd": 8, "c": "杂粮饭", "cd": 26, "v": "油麦菜 200g"}]}, {"d": "周四", "lunch": [{"name": "番茄牛肉 + 米饭 + 西兰花", "p": "牛肉", "pd": 26, "fd": 10, "c": "米饭", "cd": 28, "v": "西兰花 250g"}, {"name": "香煎鸡胸 + 面条 + 彩椒", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "面条", "cd": 25, "v": "彩椒 200g"}, {"name": "虾仁炒蛋 + 土豆 + 生菜", "p": "虾仁+鸡蛋", "pd": 20, "fd": 6, "c": "土豆", "cd": 17, "v": "生菜 200g"}], "dinner": [{"name": "烤鸡胸 + 红薯 + 芦笋", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "红薯", "cd": 20, "v": "芦笋 200g"}, {"name": "清蒸鱼 + 杂粮饭 + 菠菜", "p": "清蒸鱼", "pd": 20, "fd": 5, "c": "杂粮饭", "cd": 26, "v": "菠菜 200g"}, {"name": "青椒猪里脊 + 玉米 + 西兰花", "p": "猪里脊", "pd": 26, "fd": 6, "c": "玉米", "cd": 19, "v": "西兰花 200g"}]}, {"d": "周五", "lunch": [{"name": "蒜香虾仁 + 米饭 + 荷兰豆", "p": "虾仁", "pd": 24, "fd": 1, "c": "米饭", "cd": 28, "v": "荷兰豆 200g"}, {"name": "卤去皮鸡腿 + 红薯 + 油麦菜", "p": "去皮鸡腿肉", "pd": 26, "fd": 8, "c": "红薯", "cd": 20, "v": "油麦菜 250g"}, {"name": "黑椒牛肉 + 面条 + 彩椒", "p": "牛肉", "pd": 26, "fd": 10, "c": "面条", "cd": 25, "v": "彩椒 200g"}], "dinner": [{"name": "青椒猪里脊 + 土豆 + 菠菜", "p": "猪里脊", "pd": 26, "fd": 6, "c": "土豆", "cd": 17, "v": "菠菜 200g"}, {"name": "香煎鸡胸 + 杂粮饭 + 西兰花", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "杂粮饭", "cd": 26, "v": "西兰花 200g"}, {"name": "豆腐鸡蛋 + 玉米 + 娃娃菜", "p": "豆腐+鸡蛋", "pd": 14, "fd": 8, "c": "玉米", "cd": 19, "v": "娃娃菜 200g"}]}, {"d": "周六", "cheat": 1, "lunch": [{"name": "放纵餐 · 火锅（多涮瘦肉/海鲜/蔬菜，主食适量）"}, {"name": "放纵餐 · 烤肉（优先瘦牛肉/鸡肉，配生菜）"}, {"name": "放纵餐 · 汉堡（双层牛肉堡，薯条小份）"}], "dinner": [{"name": "清蒸鱼 + 时蔬 + 红薯", "p": "清蒸鱼", "pd": 20, "fd": 5, "c": "红薯", "cd": 20, "v": "时蔬 250g"}, {"name": "烤鸡胸 + 玉米 + 西兰花", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "玉米", "cd": 19, "v": "西兰花 200g"}, {"name": "豆腐鸡蛋 + 土豆 + 菠菜", "p": "豆腐+鸡蛋", "pd": 14, "fd": 8, "c": "土豆", "cd": 17, "v": "菠菜 200g"}]}, {"d": "周日", "lunch": [{"name": "鸡胸沙拉 + 玉米", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "玉米", "cd": 19, "v": "沙拉蔬菜 250g"}, {"name": "番茄牛肉 + 杂粮饭 + 西兰花", "p": "牛肉", "pd": 26, "fd": 10, "c": "杂粮饭", "cd": 26, "v": "西兰花 250g"}, {"name": "虾仁豆腐 + 面条 + 生菜", "p": "虾仁+豆腐", "pd": 16, "fd": 3, "c": "面条", "cd": 25, "v": "生菜 200g"}], "dinner": [{"name": "鲭鱼罐头 + 红薯 + 西兰花（可与带鱼轮换）", "p": "鲭鱼罐头", "pd": 20, "fd": 12, "c": "红薯", "cd": 20, "v": "西兰花 200g", "omega": 1}, {"name": "香煎鸡胸 + 土豆 + 菠菜", "p": "鸡胸肉", "pd": 31, "fd": 3.6, "c": "土豆", "cd": 17, "v": "菠菜 200g"}, {"name": "清蒸鱼 + 玉米 + 芦笋", "p": "清蒸鱼", "pd": 20, "fd": 5, "c": "玉米", "cd": 19, "v": "芦笋 200g"}]}];
+var TRAIN_DAYS={0:[],1:[2],2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,3,4,5],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+function r0(n){return Math.round(n)} function r1(n){return (Math.round(n*10)/10).toFixed(1)}
+function calc(day){
+ var w=+P.weight,h=+P.height,age=+P.age,freq=+P.freq,male=P.sex==="m";
+ var bmi=w/Math.pow(h/100,2);
+ var bf=1.2*bmi+0.23*age-(male?10.8:0)-5.4;
+ var bmr=10*w+6.25*h-5*age+(male?5:-161);
+ var act=freq===0?1.2:freq<=2?1.375:freq<=4?1.55:freq<=6?1.725:1.9;
+ var tdee=bmr*act;
+ var kcal=tdee+(P.goal==="gain"?300:P.goal==="lose"?-400:-200);
+ var pr=P.goal==="gain"?[1.6,2.2]:P.goal==="lose"?[1.8,2.7]:[2.0,2.2];
+ var cr=P.goal==="gain"?[4,6]:P.goal==="lose"?[2.5,3.5]:[3,4];
+ var fr=male?[0.6,0.8]:[0.8,1.0];
+ var protein=(pr[0]+pr[1])/2*w, fat=(fr[0]+fr[1])/2*w, carbMid=(cr[0]+cr[1])/2*w;
+ var carb=day==="train"?Math.min(cr[1]*w,carbMid*1.12):Math.max(cr[0]*w,carbMid*0.88);
+ return{w:w,bmi:bmi,bf:bf,bmr:bmr,tdee:tdee,kcal:kcal,pr:pr,cr:cr,fr:fr,
+        protein:protein,fat:fat,carb:carb,freq:freq};
+}
+function bmiCat(b){return b<18.5?"偏瘦":b<24?"正常":b<28?"超重":"肥胖"}
+function bfCat(bf){if(P.sex==="m")return bf<8?"偏瘦":bf<14?"精瘦型":bf<20?"健身型":bf<25?"普通型":"偏胖";
+ return bf<16?"偏瘦":bf<21?"精瘦型":bf<28?"健身型":bf<33?"普通型":"偏胖"}
+function row(k,v){return '<div class="row"><span>'+k+'</span><b>'+v+'</b></div>'}
+function macrosHtml(c,day){
+ var g={gain:"增肌",lose:"减脂",reshape:"体型重塑"}[P.goal];
+ return row("目标热量（"+g+"）",r0(c.kcal)+" 千卡/天")
+ +row("蛋白质 "+c.pr[0]+"–"+c.pr[1]+" g/kg","约 "+r0(c.protein)+" g/天")
+ +row("碳水 "+c.cr[0]+"–"+c.cr[1]+" g/kg（"+(day==="train"?"训练日":"休息日")+"）","约 "+r0(c.carb)+" g/天")
+ +row("脂肪 "+c.fr[0]+"–"+c.fr[1]+" g/kg","约 "+r0(c.fat)+" g/天")
+ +row("蔬菜 / 纤维 / 水","400–500g / 25–38g / 2–3 升");
+}
+function bfMacros(isTrain){return{p:isTrain?42:40,k:isTrain?570:505,c:isTrain?55:45,f:isTrain?18:17};}
+function mealTargets(share,c,isTrain){
+ var bf=bfMacros(isTrain),banP=isTrain?1.3:0,banK=isTrain?105:0,banC=isTrain?27:0;
+ return{p:Math.max(20,c.protein-bf.p-banP)*share,
+        k:Math.max(300,c.kcal-bf.k-banK)*share,
+        c:c.carb*(isTrain?0.70:0.78)*share,
+        f:Math.max(5,c.fat-bf.f)*share};
+}
+var VIDS={"隔夜燕麦碗":"BV1xU4y1n7EW","全麦三明治":"BV1CC4y1h7Bh","香煎鸡胸":"BV1fs4y1V7dp","烤鸡胸":"BV1fd9kBpEFG","鸡胸沙拉":"BV1f1mSzrEG1","黑椒牛肉":"BV1wdKr6BEGJ","番茄牛肉":"BV1rxeozhEsK","蒜香虾仁":"BV17zN2ehELs","虾仁豆腐":"BV1Ge411z7bV","虾仁炒蛋":"BV1Pv411P721","香煎带鱼":"BV1GqEyzrENM","豆腐鸡蛋":"BV1rjVF6BELf","青椒猪里脊":"BV1Cz411e7N5","清蒸鱼":"BV15JCaYaEME","卤去皮鸡腿":"BV1DLn96WEoP","鲭鱼罐头":"BV1FFoFBkEyn","火锅":"BV1pY411x7pz","烤肉":"BV1x74115785","汉堡":"BV1BTn564Exd"};
+function vidKey(name){for(var k in VIDS){if(name.indexOf(k)>=0)return k;}return null;}
+function watchHtml(name){
+ var k=vidKey(name);
+ if(k)return '<button type="button" class="watch" data-bv="'+VIDS[k]+'">\u25b6 看做法视频</button><div class="vbox"></div>';
+ var q=encodeURIComponent(name.split("（")[0].split("+")[0].trim()+" 做法");
+ return '<a class="watch" style="text-decoration:none" target="_blank" rel="noopener" href="https://search.bilibili.com/all?keyword='+q+'">\u25b6 在B站搜做法（无内嵌视频）</a>';
+}
+function optHtml(dayIdx,mealKey,idx,m,t,selected){
+ var head='<span class="tag">选项'+(idx+1)+(selected?' · 已选':'')+'</span>';
+ if(!m.pd)return '<div class="optwrap"><button type="button" class="opt'+(selected?' on':'')+'" data-day="'+dayIdx+'" data-meal="'+mealKey+'" data-idx="'+idx+'">'+head+m.name+' <span class="p">（放纵餐，吃饱不吃撑，优先蛋白质）</span></button>'+watchHtml(m.name)+'</div>';
+ var pGrams=Math.max(60,Math.round(t.p*0.85/m.pd*100/5)*5);
+ var cGrams=Math.max(60,Math.round(t.c/m.cd*100/5)*5);
+ var oil=Math.max(0,Math.round(t.f-pGrams*m.fd/100));
+ return '<div class="optwrap"><button type="button" class="opt'+(selected?' on':'')+'" data-day="'+dayIdx+'" data-meal="'+mealKey+'" data-idx="'+idx+'">'+head+m.name+'<br>'+
+  m.p+' 约 '+pGrams+'g · '+m.c+' 约 '+cGrams+'g · '+m.v+(oil>0?' · 烹饪油约 '+oil+'g':'')+
+  ' <span class="p">（蛋白约 '+r0(t.p)+'g · 碳水约 '+r0(t.c)+'g · 脂肪约 '+r0(t.f)+'g · 约 '+r0(t.k)+' 千卡'+(m.omega?' · Omega-3':'')+'）</span></button>'+watchHtml(m.name)+'</div>';
+}
+function mealBlock(label,dayIdx,mealKey,options,share,c,isTrain){
+ var t=mealTargets(share,c,isTrain),sel=selIdx(dayIdx,mealKey);
+ var s='<div class="meal"><b>'+label+'</b> 三选一<div class="opts">';
+ options.forEach(function(m,idx){s+=optHtml(dayIdx,mealKey,idx,m,t,idx===sel);});
+ return s+'</div></div>';
+}
+function breakfastBlock(dayIdx,isTrain){
+ var bf=bfMacros(isTrain),oats=isTrain?50:35,sel=selIdx(dayIdx,"b");
+ var opts=[
+  "隔夜燕麦碗（希腊酸奶 200g + 钢切燕麦 "+oats+"g + 亚麻籽粉 10g + 未碱化可可粉 5g + 蓝莓 80g）+ 水煮蛋 2 个",
+  "全麦三明治（全麦面包 2 片 + 鸡蛋 2 个 + 鸡胸肉约 60g + 生菜番茄）+ 希腊酸奶 150g",
+  "玉米鸡蛋酸奶（玉米 1 根 + 水煮蛋 2 个 + 希腊酸奶 250g + 蓝莓 80g + 亚麻籽粉 10g）"];
+ var s='<div class="meal"><b>早餐</b> 三选一<div class="opts">';
+ opts.forEach(function(name,idx){
+  s+='<div class="optwrap"><button type="button" class="opt'+(idx===sel?' on':'')+'" data-day="'+dayIdx+'" data-meal="b" data-idx="'+idx+'"><span class="tag">选项'+(idx+1)+(idx===sel?' · 已选':'')+'</span>'+name+
+   ' <span class="p">（蛋白约 '+bf.p+'g · 碳水约 '+bf.c+'g · 脂肪约 '+bf.f+'g · 约 '+bf.k+' 千卡）</span></button>'+watchHtml(name)+'</div>';});
+ return s+'</div></div>';
+}
+function weekHtml(ct,cr){
+ var td=TRAIN_DAYS[+P.freq]||[];
+ return MENU.map(function(m,i){
+  var isTrain=td.indexOf(i)>=0,c=isTrain?ct:cr,bf=bfMacros(isTrain);
+  var lt=mealTargets(0.55,c,isTrain),dt=mealTargets(0.45,c,isTrain);
+  var totP=bf.p+lt.p+dt.p+(isTrain?1.3:0),totK=bf.k+lt.k+dt.k+(isTrain?105:0);
+  var totC=bf.c+lt.c+dt.c+(isTrain?27:0),totF=bf.f+lt.f+dt.f;
+  var s='<div class="day"><h3>'+m.d+'<span class="badge">'+(isTrain?"训练日":"休息日")+'</span>'+
+        (m.cheat?'<span class="badge cheat">放纵餐</span>':'')+'</h3>';
+  s+=breakfastBlock(i,isTrain);
+  s+=mealBlock("午餐",i,"l",m.lunch,0.55,c,isTrain);
+  if(isTrain)s+='<div class="meal"><b>练后加餐</b> 香蕉 1 根 <span class="p">（约 105 千卡）</span></div>';
+  s+=mealBlock("晚餐",i,"d",m.dinner,0.45,c,isTrain);
+  s+='<div class="sum"><b>已选组合全天合计</b>：约 '+r0(totK)+' 千卡 / 目标 '+r0(c.kcal)+' 千卡 · 蛋白约 '+r0(totP)+'g / '+r0(c.protein)+'g · 碳水约 '+r0(totC)+'g / '+r0(c.carb)+'g · 脂肪约 '+r0(totF)+'g / '+r0(c.fat)+'g'+(m.cheat?'（放纵餐按目标量估算）':'')+'，任意组合不超目标。</div>';
+  return s+'</div>';
+ }).join("");
+}
+function render(){
+ var ct=calc("train"),cr=calc("rest");
+ $("v-bmi").textContent=r1(ct.bmi);
+ $("v-bmi-cat").textContent=bmiCat(ct.bmi)+"（中国标准）";
+ $("v-bf").textContent=r1(Math.max(3,ct.bf))+"%";
+ $("v-bf-cat").textContent=bfCat(ct.bf);
+ $("v-bmr").innerHTML=r0(ct.bmr)+' <small>千卡/天</small>';
+ $("v-tdee").innerHTML=r0(ct.tdee)+' <small>千卡/天</small>';
+ $("v-tdee-cap").textContent="含每周 "+P.freq+" 次训练的活动量";
+ var pos=Math.max(0,Math.min(100,(ct.bmi-14)/21*100));
+ $("bmi-marker").style.left=pos+"%";
+ var g={gain:"增肌",lose:"减脂",reshape:"体型重塑"}[P.goal];
+ var diff=P.goal==="gain"?"TDEE + 300":P.goal==="lose"?"TDEE − 400":"TDEE − 200，小缺口，谭师主张";
+ $("v-banner").innerHTML=g+"热量目标：约 "+r0(ct.kcal)+" 千卡/天 <small>（"+diff+"）</small>";
+ $("macros-train").innerHTML=macrosHtml(ct,"train");
+ $("macros-rest").innerHTML=macrosHtml(cr,"rest");
+ $("week").innerHTML=weekHtml(ct,cr);
+}
+function syncInputs(){
+ document.querySelectorAll("[data-sex]").forEach(function(b){
+  b.classList.toggle("on",b.dataset.sex===P.sex);});
+ document.querySelectorAll("[data-goal]").forEach(function(b){
+  b.classList.toggle("on",b.dataset.goal===P.goal);});
+ ["age","height","weight","freq"].forEach(function(id){$(id).value=P[id];});
+}
+function update(){
+ try{localStorage.setItem("fitness-plan-profile",JSON.stringify(P));}catch(e){}
+ syncInputs();render();
+}
+$("week").addEventListener("click",function(e){
+ var w=e.target.closest?e.target.closest(".watch[data-bv]"):null;
+ if(w){var box=w.nextElementSibling;
+  if(box.classList.contains("open")){box.classList.remove("open");box.innerHTML="";w.textContent="\u25b6 看做法视频";}
+  else{box.innerHTML='<iframe src="https://player.bilibili.com/player.html?isOutside=true&bvid='+w.dataset.bv+'&p=1&poster=1&autoplay=0&danmaku=false" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+   box.classList.add("open");w.textContent="\u25b2 收起视频";}
+  return;}
+ var b=e.target.closest?e.target.closest(".opt"):null;
+ if(!b)return;
+ var day=b.dataset.day,meal=b.dataset.meal;
+ if(!SEL[day])SEL[day]={};
+ SEL[day][meal]=+b.dataset.idx;
+ try{localStorage.setItem("fitness-meal-choices",JSON.stringify(SEL));}catch(err){}
+ render();
+});
+document.querySelectorAll("[data-sex]").forEach(function(b){
+ b.addEventListener("click",function(){P.sex=b.dataset.sex;update();});});
+document.querySelectorAll("[data-goal]").forEach(function(b){
+ b.addEventListener("click",function(){P.goal=b.dataset.goal;update();});});
+document.querySelectorAll("[data-step]").forEach(function(b){
+ b.addEventListener("click",function(){
+  var id=b.dataset.target,step=+b.dataset.step;
+  var v=(+P[id]||0)+step;
+  var lim={age:[10,100],height:[100,230],weight:[30,250],freq:[0,7]}[id];
+  P[id]=Math.max(lim[0],Math.min(lim[1],Math.round(v*10)/10));
+  update();
+ });});
+["age","height","weight","freq"].forEach(function(id){
+ $(id).addEventListener("input",function(){
+  var v=parseFloat($(id).value);
+  if(!isFinite(v)||v<=0)return;
+  P[id]=v;
+  try{localStorage.setItem("fitness-plan-profile",JSON.stringify(P));}catch(e){}
+  render();
+ });});
+syncInputs();render();
+</script>
+</body>
+</html>
